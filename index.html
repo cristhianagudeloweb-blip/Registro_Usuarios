@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EmpleaSys — Registro de Empleados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- SIDEBAR IZQUIERDO -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">C</div>
+      <span class="logo-text">EmpleaSys</span>
+    </div>
+
+    <div class="sidebar-body">
+      <div class="sidebar-title">Nuevo empleado</div>
+      <p class="sidebar-desc">Complete todos los campos del formulario para registrar un nuevo miembro del equipo en el sistema corporativo.</p>
+
+      <ul class="steps-list">
+        <li class="step active" data-step="1">
+          <div class="step-num">01</div>
+          <div class="step-info">
+            <div class="step-name">Datos personales</div>
+            <div class="step-sub">Nombre, ID, cargo</div>
+          </div>
+        </li>
+        <li class="step" data-step="2">
+          <div class="step-num">02</div>
+          <div class="step-info">
+            <div class="step-name">Contacto</div>
+            <div class="step-sub">Correo, teléfono, dirección</div>
+          </div>
+        </li>
+        <li class="step" data-step="3">
+          <div class="step-num">03</div>
+          <div class="step-info">
+            <div class="step-name">Acceso al sistema</div>
+            <div class="step-sub">Usuario y contraseña</div>
+          </div>
+        </li>
+        <li class="step" data-step="4">
+          <div class="step-num">04</div>
+          <div class="step-info">
+            <div class="step-name">Confirmación</div>
+            <div class="step-sub">Revisión y envío</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sf-company">Recursos Humanos</div>
+      <div class="sf-version">v2.4.1</div>
+    </div>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="main">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="breadcrumb">
+          <span>Dashboard</span>
+          <span class="sep">›</span>
+          <span>Empleados</span>
+          <span class="sep">›</span>
+          <span class="current">Nuevo registro</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-badge">
+          <div class="admin-avatar">A</div>
+          <div class="admin-info">
+            <div class="admin-name">Administrador</div>
+            <div class="admin-role">RRHH · Sistema</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- FORMULARIO AREA -->
+    <div class="form-area">
+      <div class="form-header">
+        <div>
+          <h1 class="form-title">Registro de Empleado</h1>
+          <p class="form-subtitle">Complete la información requerida. Los campos marcados con <span class="req-star">*</span> son obligatorios.</p>
+        </div>
+        <div class="step-indicator">
+          <span class="step-ind-text">Paso</span>
+          <span class="step-ind-num" id="currentStepNum">1</span>
+          <span class="step-ind-of">de 4</span>
+        </div>
+      </div>
+
+      <!-- PROGRESS BAR -->
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <form id="registroForm" novalidate>
+
+        <!-- ── PASO 1: Datos Personales ── -->
+        <div class="form-step active" id="step1">
+          <div class="step-heading">
+            <div class="step-badge">01</div>
+            <div>
+              <h2 class="step-title">Datos personales</h2>
+              <p class="step-desc">Información de identificación del empleado</p>
+            </div>
+          </div>
+
+          <div class="fields-grid">
+            <div class="field-group col-2">
+              <label class="field-label" for="nombres">Nombres <span class="req-star">*</span></label>
+              <input class="field-input" type="text" id="nombres" name="nombres" placeholder="Ej: Carlos Andrés" autocomplete="given-name"/>
+              <span class="field-error" id="err-nombres"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="apellidos">Apellidos <span class="req-star">*</span></label>
+              <input class="field-input" type="text" id="apellidos" name="apellidos" placeholder="Ej: Rodríguez Gómez" autocomplete="family-name"/>
+              <span class="field-error" id="err-apellidos"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="cedula">Cédula / ID <span class="req-star">*</span></label>
+              <input class="field-input" type="text" id="cedula" name="cedula" placeholder="Ej: 1234567890" maxlength="12"/>
+              <span class="field-error" id="err-cedula"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="fechaNacimiento">Fecha de nacimiento <span class="req-star">*</span></label>
+              <input class="field-input" type="date" id="fechaNacimiento" name="fechaNacimiento"/>
+              <span class="field-error" id="err-fechaNacimiento"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="cargo">Cargo / Posición <span class="req-star">*</span></label>
+              <select class="field-input" id="cargo" name="cargo">
+                <option value="">— Seleccionar cargo —</option>
+                <option>Desarrollador de Software</option>
+                <option>Diseñador UX/UI</option>
+                <option>Gerente de Proyecto</option>
+                <option>Analista de Datos</option>
+                <option>Recursos Humanos</option>
+                <option>Contador</option>
+                <option>Soporte Técnico</option>
+                <option>Director General</option>
+              </select>
+              <span class="field-error" id="err-cargo"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="departamento">Departamento <span class="req-star">*</span></label>
+              <select class="field-input" id="departamento" name="departamento">
+                <option value="">— Seleccionar departamento —</option>
+                <option>Tecnología</option>
+                <option>Finanzas</option>
+                <option>Marketing</option>
+                <option>Operaciones</option>
+                <option>Recursos Humanos</option>
+                <option>Legal</option>
+                <option>Gerencia</option>
+              </select>
+              <span class="field-error" id="err-departamento"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="fechaIngreso">Fecha de ingreso <span class="req-star">*</span></label>
+              <input class="field-input" type="date" id="fechaIngreso" name="fechaIngreso"/>
+              <span class="field-error" id="err-fechaIngreso"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="tipoContrato">Tipo de contrato <span class="req-star">*</span></label>
+              <select class="field-input" id="tipoContrato" name="tipoContrato">
+                <option value="">— Seleccionar tipo —</option>
+                <option>Término indefinido</option>
+                <option>Término fijo</option>
+                <option>Prestación de servicios</option>
+                <option>Aprendizaje / Pasantía</option>
+              </select>
+              <span class="field-error" id="err-tipoContrato"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PASO 2: Contacto ── -->
+        <div class="form-step" id="step2">
+          <div class="step-heading">
+            <div class="step-badge">02</div>
+            <div>
+              <h2 class="step-title">Información de contacto</h2>
+              <p class="step-desc">Datos de comunicación y ubicación</p>
+            </div>
+          </div>
+
+          <div class="fields-grid">
+            <div class="field-group col-2">
+              <label class="field-label" for="emailPersonal">Correo personal <span class="req-star">*</span></label>
+              <input class="field-input" type="email" id="emailPersonal" name="emailPersonal" placeholder="ejemplo@correo.com" autocomplete="email"/>
+              <span class="field-error" id="err-emailPersonal"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="emailCorp">Correo corporativo</label>
+              <input class="field-input" type="email" id="emailCorp" name="emailCorp" placeholder="nombre@empresa.com"/>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="telefono">Teléfono móvil <span class="req-star">*</span></label>
+              <input class="field-input" type="tel" id="telefono" name="telefono" placeholder="Ej: +57 300 000 0000" autocomplete="tel"/>
+              <span class="field-error" id="err-telefono"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="telefonoFijo">Teléfono fijo</label>
+              <input class="field-input" type="tel" id="telefonoFijo" name="telefonoFijo" placeholder="Ej: +57 1 000 0000"/>
+            </div>
+            <div class="field-group col-full">
+              <label class="field-label" for="direccion">Dirección de residencia <span class="req-star">*</span></label>
+              <input class="field-input" type="text" id="direccion" name="direccion" placeholder="Ej: Calle 100 # 15-30, Apto 402" autocomplete="street-address"/>
+              <span class="field-error" id="err-direccion"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="ciudad">Ciudad <span class="req-star">*</span></label>
+              <input class="field-input" type="text" id="ciudad" name="ciudad" placeholder="Ej: Bogotá" autocomplete="address-level2"/>
+              <span class="field-error" id="err-ciudad"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="pais">País</label>
+              <select class="field-input" id="pais" name="pais">
+                <option value="CO" selected>Colombia</option>
+                <option value="MX">México</option>
+                <option value="AR">Argentina</option>
+                <option value="PE">Perú</option>
+                <option value="CL">Chile</option>
+                <option value="VE">Venezuela</option>
+                <option value="EC">Ecuador</option>
+                <option value="US">Estados Unidos</option>
+                <option value="ES">España</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PASO 3: Acceso ── -->
+        <div class="form-step" id="step3">
+          <div class="step-heading">
+            <div class="step-badge">03</div>
+            <div>
+              <h2 class="step-title">Acceso al sistema</h2>
+              <p class="step-desc">Credenciales de inicio de sesión del empleado</p>
+            </div>
+          </div>
+
+          <div class="fields-grid">
+            <div class="field-group col-full">
+              <label class="field-label" for="usuario">Nombre de usuario <span class="req-star">*</span></label>
+              <div class="input-with-icon">
+                <span class="input-prefix">@</span>
+                <input class="field-input has-prefix" type="text" id="usuario" name="usuario" placeholder="ej: c.rodriguez" autocomplete="username"/>
+              </div>
+              <span class="field-hint">Mínimo 4 caracteres. Solo letras, números y punto.</span>
+              <span class="field-error" id="err-usuario"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="password">Contraseña <span class="req-star">*</span></label>
+              <div class="input-with-icon">
+                <input class="field-input has-suffix" type="password" id="password" name="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password"/>
+                <button type="button" class="toggle-pw" onclick="togglePw('password', this)">👁</button>
+              </div>
+              <div class="pw-strength" id="pwStrength">
+                <div class="pw-bar"><div class="pw-fill" id="pwFill"></div></div>
+                <span class="pw-label" id="pwLabel">Sin contraseña</span>
+              </div>
+              <span class="field-error" id="err-password"></span>
+            </div>
+            <div class="field-group col-2">
+              <label class="field-label" for="confirmPassword">Confirmar contraseña <span class="req-star">*</span></label>
+              <div class="input-with-icon">
+                <input class="field-input has-suffix" type="password" id="confirmPassword" name="confirmPassword" placeholder="Repetir contraseña" autocomplete="new-password"/>
+                <button type="button" class="toggle-pw" onclick="togglePw('confirmPassword', this)">👁</button>
+              </div>
+              <span class="field-error" id="err-confirmPassword"></span>
+            </div>
+            <div class="field-group col-full">
+              <label class="field-label" for="rolSistema">Rol en el sistema <span class="req-star">*</span></label>
+              <div class="role-cards" id="rolSistema">
+                <div class="role-card" data-val="empleado">
+                  <div class="role-icon">👤</div>
+                  <div class="role-name">Empleado</div>
+                  <div class="role-desc">Acceso básico a sus módulos</div>
+                </div>
+                <div class="role-card" data-val="supervisor">
+                  <div class="role-icon">👥</div>
+                  <div class="role-name">Supervisor</div>
+                  <div class="role-desc">Gestiona su equipo</div>
+                </div>
+                <div class="role-card" data-val="admin">
+                  <div class="role-icon">🛡️</div>
+                  <div class="role-name">Administrador</div>
+                  <div class="role-desc">Acceso completo al sistema</div>
+                </div>
+              </div>
+              <span class="field-error" id="err-rolSistema"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PASO 4: Confirmación ── -->
+        <div class="form-step" id="step4">
+          <div class="step-heading">
+            <div class="step-badge">04</div>
+            <div>
+              <h2 class="step-title">Confirmación</h2>
+              <p class="step-desc">Revise la información antes de registrar al empleado</p>
+            </div>
+          </div>
+
+          <div class="summary-grid" id="summaryGrid">
+            <!-- Se llena dinámicamente con JS -->
+          </div>
+
+          <div class="terms-check">
+            <label class="check-label">
+              <input type="checkbox" id="terminos" name="terminos"/>
+              <span class="check-box"></span>
+              <span class="check-text">Confirmo que la información ingresada es correcta y autorizo el registro de este empleado en el sistema.</span>
+            </label>
+            <span class="field-error" id="err-terminos"></span>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- NAVEGACIÓN -->
+      <div class="form-nav">
+        <button class="btn-back" id="btnBack" onclick="prevStep()" style="visibility:hidden">
+          ← Anterior
+        </button>
+        <div class="nav-dots">
+          <span class="dot active" data-s="1"></span>
+          <span class="dot" data-s="2"></span>
+          <span class="dot" data-s="3"></span>
+          <span class="dot" data-s="4"></span>
+        </div>
+        <button class="btn-next" id="btnNext" onclick="nextStep()">
+          Siguiente →
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL DE ÉXITO -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-icon">✓</div>
+      <h2 class="modal-title">¡Empleado registrado!</h2>
+      <p class="modal-desc">El empleado ha sido registrado exitosamente en el sistema. Se ha enviado un correo con las credenciales de acceso.</p>
+      <div class="modal-info" id="modalInfo"></div>
+      <button class="btn-next" onclick="resetForm()" style="width:100%; margin-top:1.5rem">
+        Registrar otro empleado
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
